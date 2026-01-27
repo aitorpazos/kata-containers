@@ -122,15 +122,25 @@ pub fn get_mount_and_storage(
             _ => (&settings_volumes.emptyDir, false),
         };
 
-        get_empty_dir_mount_and_storage(
-            settings,
-            p_mounts,
-            storages,
-            yaml_mount,
-            volume,
-            pod_security_context,
-            block_encrypted_emptydir,
-        );
+        if emptyDir.medium.as_deref() == Some("Memory") || block_encrypted_emptydir {
+            get_empty_dir_mount_and_storage(
+                settings,
+                p_mounts,
+                storages,
+                yaml_mount,
+                volume,
+                pod_security_context,
+                block_encrypted_emptydir,
+            );
+        } else {
+            let access = if yaml_mount.readOnly == Some(true) {
+                debug!("setting read only access for emptyDir mount");
+                "ro"
+            } else {
+                "rw"
+            };
+            get_shared_bind_mount(yaml_mount, p_mounts, "rprivate", access);
+        }
     } else if yaml_volume.persistentVolumeClaim.is_some() || yaml_volume.azureFile.is_some() {
         get_shared_bind_mount(yaml_mount, p_mounts, "rprivate", "rw");
     } else if yaml_volume.hostPath.is_some() {
