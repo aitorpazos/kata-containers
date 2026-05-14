@@ -59,19 +59,16 @@ spec:
       limits:
         nvidia.com/pgpu: "1"
         cpu: "16"
-        memory: "40Gi"
-    # Mount the local .cache directory into the container
+        memory: "56Gi"
     volumeMounts:
       - name: nim-cache
         mountPath: /opt/nim/.cache
 
-  # Host path volume for the local .cache directory.
-  # Adjust 'path' to match your $LOCAL_NIM_CACHE location.
   volumes:
   - name: nim-cache
-    hostPath:
-      path: "${LOCAL_NIM_CACHE}"
-      type: DirectoryOrCreate
+    emptyDir:
+      medium: Memory
+      sizeLimit: 32Gi
 ---
 apiVersion: v1
 kind: Secret

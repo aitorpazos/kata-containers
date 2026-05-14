@@ -15,14 +15,20 @@ spec:
     pullSecrets:
       - ngc-secret-llama-3-2-1b
   authSecret: ngc-api-key-llama-3-2-1b
+  # TODO: For non-TEE runs without filesystem sharing, this does not provide a
+  # proper large writable emptyDir inside the guest. The NIMService CRD does not
+  # currently accept emptyDir.medium, and Kata only has the encrypted block
+  # container-data-storage path today. Add/use a block-plain data storage mode
+  # before relying on this manifest for no-shared-fs NIMService coverage.
   storage:
-    hostPath: "${LOCAL_NIM_CACHE_LLAMA_3_2_1B}"
+    emptyDir:
+      sizeLimit: 20Gi
   replicas: 1
   resources:
     limits:
       nvidia.com/pgpu: "1"
       cpu: "8"
-      memory: "16Gi"
+      memory: "40Gi"
   expose:
     service:
       type: ClusterIP

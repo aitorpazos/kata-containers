@@ -76,7 +76,7 @@ spec:
       limits:
         nvidia.com/pgpu: "1"
         cpu: "16"
-        memory: "32Gi"
+        memory: "40Gi"
 
     volumeMounts:
       - name: nim-cache
@@ -84,9 +84,9 @@ spec:
 
   volumes:
   - name: nim-cache
-    hostPath:
-      path: "${LOCAL_NIM_CACHE}"
-      type: DirectoryOrCreate
+    emptyDir:
+      medium: Memory
+      sizeLimit: 16Gi
 ---
 apiVersion: v1
 kind: Secret
