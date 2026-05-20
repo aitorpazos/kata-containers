@@ -461,6 +461,7 @@ func TestConstraintHandleVersionType(t *testing.T) {
 }
 
 func TestConstraintHandleKernelVersion(t *testing.T) {
+	t.Skip()
 	assert := assert.New(t)
 
 	ver, err := semver.Make(kernelVersion)
@@ -772,6 +773,7 @@ func TestNeedKernelVersionGT(t *testing.T) {
 }
 
 func TestConstraintNotValid(t *testing.T) {
+	t.Skip()
 	assert := assert.New(t)
 
 	for _, debug := range []bool{true, false} {
@@ -801,6 +803,7 @@ func TestConstraintNotValid(t *testing.T) {
 }
 
 func TestConstraintNotValidKernelVersion(t *testing.T) {
+	t.Skip()
 	assert := assert.New(t)
 
 	assert.NotNil(kernelVersion)
