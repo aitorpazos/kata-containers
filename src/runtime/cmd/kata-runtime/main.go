@@ -127,6 +127,8 @@ var runtimeCommands = []cli.Command{
 	kataVolumeCommand,
 	kataIPTablesCommand,
 	kataPolicyCommand,
+kataSplitCommand,
+	kataForkCommand,
 }
 
 // runtimeBeforeSubcommands is the function to run before command-line
